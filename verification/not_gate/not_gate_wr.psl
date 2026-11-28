@@ -1,0 +1,7 @@
+vunit not_gate_wr_vu(not_gate_wr(rtl)) {
+  default clock is rising_edge(clk);
+  assert always i = not o;
+
+  assert always {i = '1'} |-> {o = '0'};
+}
+

@@ -1,0 +1,22 @@
+[tasks]
+or_gate_prove
+
+[options]
+mode prove
+depth 20
+
+[engines]
+smtbmc
+
+[script]
+plugin -i ghdl
+ghdl --std=08 -fpsl nand_gate.vhdl not_gate.vhdl or_gate.vhdl or_gate_wr.vhdl or_gate_wr.psl -e or_gate_wr
+prep -top or_gate_wr
+
+[files]
+../../gates/nand_gate.vhdl
+../../gates/not_gate.vhdl
+../../gates/or_gate.vhdl
+or_gate_wr.vhdl
+or_gate_wr.psl
+

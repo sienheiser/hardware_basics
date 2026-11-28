@@ -1,0 +1,24 @@
+[tasks]
+xor_gate_prove
+
+[options]
+mode prove
+depth 20
+
+[engines]
+smtbmc
+
+[script]
+plugin -i ghdl
+ghdl --std=08 -fpsl nand_gate.vhdl not_gate.vhdl or_gate.vhdl and_gate.vhdl xor_gate.vhdl xor_gate_wr.vhdl xor_gate_wr.psl -e xor_gate_wr
+prep -top xor_gate_wr
+
+[files]
+../../gates/nand_gate.vhdl
+../../gates/not_gate.vhdl
+../../gates/or_gate.vhdl
+../../gates/and_gate.vhdl
+../../gates/xor_gate.vhdl
+xor_gate_wr.vhdl
+xor_gate_wr.psl
+

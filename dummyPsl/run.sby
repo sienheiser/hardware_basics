@@ -1,0 +1,19 @@
+[tasks]
+dummy_prove
+
+[options]
+mode prove
+depth 20
+
+[engines]
+smtbmc
+
+[script]
+plugin -i ghdl
+ghdl --std=08 -fpsl dummy.vhdl dummy.psl -e dummy
+prep -top dummy
+
+[files]
+dummy.vhdl
+dummy.psl
+

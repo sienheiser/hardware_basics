@@ -1,0 +1,20 @@
+[tasks]
+nand_gate_prove
+
+[options]
+mode prove
+depth 20
+
+[engines]
+smtbmc
+
+[script]
+plugin -i ghdl
+ghdl --std=08 -fpsl nand_gate.vhdl nand_gate_wr.vhdl nand_gate_wr.psl -e nand_gate_wr
+prep -top nand_gate_wr
+
+[files]
+../../gates/nand_gate.vhdl
+nand_gate_wr.vhdl
+nand_gate_wr.psl
+

@@ -1,0 +1,6 @@
+vunit or_gate_wr_vu(or_gate_wr(rtl)) {
+  default clock is rising_edge(clk);
+  assert always o = x or y;
+  assert always {x = '1'} |-> {o = '1'};
+}
+

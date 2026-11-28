@@ -1,0 +1,7 @@
+vunit dummy_vu(dummy(rtl)) {
+  default clock is rising_edge(clk);
+
+  -- Example assertion (delete or replace with your own):
+  -- assert always (rst_n = '0' -> next (q = '0'));
+}
+

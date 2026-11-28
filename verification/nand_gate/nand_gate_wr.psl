@@ -1,0 +1,9 @@
+vunit nand_gate_wr_vu(nand_gate_wr(rtl)) {
+  default clock is rising_edge(clk);
+  assert always {x = '0' and y = '0'} |-> {o = '1'};
+  assert always {x = '1' and y = '0'} |-> {o = '1'};
+  assert always {x = '0' and y = '1'} |-> {o = '1'};
+  assert always {x = '1' and y = '1'} |-> {o = '0'};
+  assert always o = not (x and y);
+}
+
