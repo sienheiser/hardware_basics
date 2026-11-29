@@ -1,0 +1,22 @@
+[tasks]
+multi_bit_not_gate_prove: prove
+
+[options]
+prove: mode prove
+depth 20
+
+[engines]
+smtbmc
+
+[script]
+plugin -i ghdl
+ghdl --std=08 -fpsl nand_gate.vhdl not_gate.vhdl multi_bit_not_gate.vhdl multi_bit_not_gate_wr.vhdl multi_bit_not_gate_wr.psl -e multi_bit_not_gate_wr
+prep -top multi_bit_not_gate_wr
+
+[files]
+../../gates/nand_gate.vhdl
+../../gates/not_gate.vhdl
+../../gates/multi_bit_not_gate.vhdl
+multi_bit_not_gate_wr.vhdl
+multi_bit_not_gate_wr.psl
+
