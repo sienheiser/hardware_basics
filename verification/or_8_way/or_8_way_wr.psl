@@ -1,0 +1,16 @@
+vunit or_8_way_wr_vu(or_8_way_wr(behaviour)){
+  function or_fold(arr: std_logic_vector) return std_logic is
+  begin
+    for i in 0 to arr'length loop
+      if arr(i) = '1' then
+        return '1';
+      end if;
+    end loop;
+    return '0';
+  end function;
+
+  default clock is rising_edge(clk);
+
+  assert always or_fold(i) = o;
+
+}

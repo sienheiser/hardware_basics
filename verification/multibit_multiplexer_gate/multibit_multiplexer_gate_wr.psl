@@ -1,0 +1,7 @@
+vunit multibit_multiplexer_gate_wr_vu(multibit_multiplexer_gate_wr(behaviour)) {
+  default clock is rising_edge(clk);
+
+  assert always sel = '0' -> o_arr = a_arr;
+  assert always sel = '1' -> o_arr = b_arr;
+  
+}

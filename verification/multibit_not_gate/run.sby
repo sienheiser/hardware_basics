@@ -1,0 +1,26 @@
+[tasks]
+multibit_not_gate_prove: prove
+16_bit_not_gate_prove: prove
+
+[options]
+prove: mode prove
+depth 20
+
+[engines]
+smtbmc
+
+[script]
+plugin -i ghdl
+multibit_not_gate_prove: ghdl --std=08 -fpsl nand_gate.vhdl not_gate.vhdl multibit_not_gate.vhdl multibit_not_gate_wr.vhdl multibit_not_gate_wr.psl -e multibit_not_gate_wr
+multibit_not_gate_prove: prep -top multibit_not_gate_wr
+
+16_bit_not_gate_prove: ghdl --std=08 -fpsl -gnum_bits=16 nand_gate.vhdl not_gate.vhdl multibit_not_gate.vhdl multibit_not_gate_wr.vhdl multibit_not_gate_wr.psl -e multibit_not_gate_wr
+16_bit_not_gate_prove: prep -top multibit_not_gate_wr
+
+[files]
+../../gates/nand_gate.vhdl
+../../gates/not_gate.vhdl
+../../gates/multibit_not_gate.vhdl
+multibit_not_gate_wr.vhdl
+multibit_not_gate_wr.psl
+

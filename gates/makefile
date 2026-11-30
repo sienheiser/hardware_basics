@@ -6,7 +6,12 @@ main:
 	ghdl -a xor_gate.vhdl
 	ghdl -a multiplexer_gate.vhdl
 	ghdl -a demultiplexer_gate.vhdl
-	ghdl -a multi_bit_not_gate.vhdl
+	ghdl -a multibit_not_gate.vhdl
+	ghdl -a multibit_or_gate.vhdl
+	ghdl -a multibit_and_gate.vhdl
+	ghdl -a multibit_multiplexer_gate.vhdl
+	ghdl -a or_8_way.vhdl
+
 
 clean:
 	rm *.o

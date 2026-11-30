@@ -1,0 +1,7 @@
+vunit multibit_or_gate_wr_vu(multibit_or_gate_wr(rtl)) {
+  default clock is rising_edge(clk);
+
+  assert always (u_arr or v_arr) =  o_arr;
+
+}
+
