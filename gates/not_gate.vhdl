@@ -9,19 +9,19 @@ use work.nand_gate;
 
 entity not_gate is
   port (
-    i: in std_logic;
+    x: in std_logic;
     o: out std_logic
   );
 end entity not_gate;
 
 
 architecture behaviour of not_gate is
-  signal x: std_logic := '1';  
+  signal y: std_logic := '1';  
 begin
   i_nand_gate: entity work.nand_gate
     port map(
       x => x,
-      y => i,
+      y => y,
       o => o
     );
 end architecture behaviour;

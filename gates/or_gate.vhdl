@@ -21,13 +21,13 @@ begin
  
   i_not_x: entity work.not_gate
   port map (
-    i => x,
+    x => x,
     o => not_x
   );
 
   i_not_y: entity work.not_gate
   port map (
-    i => y,
+    x => y,
     o => not_y
   );
 

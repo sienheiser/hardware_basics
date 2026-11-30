@@ -8,7 +8,7 @@ use work.and_gate;
 
 entity demultiplexer_gate is
   port (
-    a:   in std_logic; 
+    x:   in std_logic; 
     sel: in std_logic; 
     o1:   out std_logic;
     o2:   out std_logic
@@ -25,20 +25,20 @@ architecture behviour of demultiplexer_gate is
 begin
   i_not_gate: entity work.not_gate
   port map(
-    i => sel, 
+    x => sel, 
     o => not_sel
   );
 
   i_and_gate_1: entity work.and_gate
   port map(
-    x => a,
+    x => x,
     y => not_sel,
     o => o1
   );
   
   i_and_gate_2: entity work.and_gate
   port map(
-    x => a,
+    x => x,
     y => sel,
     o => o2
   );

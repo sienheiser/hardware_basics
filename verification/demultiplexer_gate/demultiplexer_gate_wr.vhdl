@@ -8,7 +8,7 @@ use work.all;
 entity demultiplexer_gate_wr is
   port (
     clk: in std_logic; 
-    a  : in std_logic;
+    x  : in std_logic;
     sel: in std_logic;
     o1  : out std_logic;
     o2  : out std_logic
@@ -21,7 +21,7 @@ architecture rtl of demultiplexer_gate_wr is
 begin
   i_demultiplexer_gate: entity work.demultiplexer_gate
   port map(
-    a => a,
+    x => x,
     sel => sel,
     o1 => o1,
     o2 => o2

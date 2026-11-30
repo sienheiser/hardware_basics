@@ -26,13 +26,13 @@ begin
   
   i_not_gate_1: entity work.not_gate
     port map (
-      i => x,
+      x => x,
       o => not_x
   );
 
   i_not_gate_2: entity work.not_gate
     port map (
-      i => y,
+      x => y,
       o => not_y
   );
 

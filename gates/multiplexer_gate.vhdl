@@ -9,8 +9,8 @@ use work.and_gate;
 
 entity multiplexer_gate is
   port (
-    a:   in std_logic; 
-    b:   in std_logic; 
+    x:   in std_logic; 
+    y:   in std_logic; 
     sel: in std_logic; 
     o:   out std_logic
   );
@@ -26,20 +26,20 @@ architecture behviour of multiplexer_gate is
 begin
   i_not_gate: entity work.not_gate
   port map(
-    i => sel, 
+    x => sel, 
     o => not_sel
   );
 
   i_and_gate_1: entity work.and_gate
   port map(
-    x => a,
+    x => x,
     y => not_sel,
     o => and_1_o
   );
   
   i_and_gate_2: entity work.and_gate
   port map(
-    x => b,
+    x => y,
     y => sel,
     o => and_2_o
   );

@@ -8,7 +8,7 @@ use work.all;
 entity not_gate_wr is
   port (
     clk: in std_logic; 
-    i  : in std_logic;
+    x  : in std_logic;
     o  : out std_logic
   );
 end entity not_gate_wr;
@@ -19,7 +19,7 @@ architecture rtl of not_gate_wr is
 begin
   i_not_gate: entity work.not_gate
   port map(
-    i => i,
+    x => x,
     o => o
   );
 end architecture rtl;

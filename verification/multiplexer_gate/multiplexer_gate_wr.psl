@@ -1,7 +1,7 @@
 vunit multiplexer_gate_wr_vu(multiplexer_gate_wr(rtl)) {
   default clock is rising_edge(clk);
 
-  assert always sel = '0' -> o = a;
-  assert always sel = '1' -> o = b;
+  assert always sel = '0' -> o = x;
+  assert always sel = '1' -> o = y;
 }
 

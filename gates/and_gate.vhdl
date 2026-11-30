@@ -29,7 +29,7 @@ begin
 
   i_not_gate: entity work.not_gate
   port map(
-    i => nand_o,
+    x => nand_o,
     o => o
   );
   
