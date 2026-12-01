@@ -10,7 +10,7 @@ entity multibit_not_gate is
     NUM_BITS: natural := 2
   );
   port (
-    i_arr: in std_logic_vector(NUM_BITS-1 downto 0);
+    u_arr: in std_logic_vector(NUM_BITS-1 downto 0);
     o_arr: out std_logic_vector(NUM_BITS-1 downto 0)
   );
 end entity multibit_not_gate;
@@ -22,7 +22,7 @@ begin
   gen_not_gate: for i in 0 to NUM_BITS-1 generate
     i_not_gate: entity work.not_gate
       port map(
-        i => i_arr(i),
+        x => u_arr(i),
         o => o_arr(i)
       );
   end generate;

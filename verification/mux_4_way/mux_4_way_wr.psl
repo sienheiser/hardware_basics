@@ -1,0 +1,8 @@
+vunit mux_4_way_wr_vu(mux_4_way_wr(behaviour)) {
+  default clock is rising_edge(clk);
+  
+  assert always {unsigned(sel) = 0} |-> {o_arr = w_arr};
+  assert always {unsigned(sel) = 1} |-> {o_arr = x_arr};
+  assert always {unsigned(sel) = 2} |-> {o_arr = y_arr};
+  assert always {unsigned(sel) = 3} |-> {o_arr = z_arr};
+}

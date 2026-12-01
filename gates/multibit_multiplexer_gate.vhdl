@@ -26,7 +26,7 @@ begin
 
   i_not_gate : entity work.not_gate
     port map (
-      i => sel,
+      x => sel,
       o => not_sel
     );
 
