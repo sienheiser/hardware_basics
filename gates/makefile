@@ -13,6 +13,7 @@ main:
 	ghdl -a or_8_way.vhdl
 	ghdl -a mux_2_way.vhdl
 	ghdl -a mux_4_way.vhdl
+	ghdl -a mux_8_way.vhdl
 
 
 clean:
