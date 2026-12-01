@@ -11,6 +11,7 @@ main:
 	ghdl -a multibit_and_gate.vhdl
 	ghdl -a multibit_multiplexer_gate.vhdl
 	ghdl -a or_8_way.vhdl
+	ghdl -a mux_2_way.vhdl
 	ghdl -a mux_4_way.vhdl
 
 
