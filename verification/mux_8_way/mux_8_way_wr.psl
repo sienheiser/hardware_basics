@@ -1,8 +1,12 @@
 vunit mux_8_way_wr_vu(mux_8_way_wr(behaviour)) {
   default clock is rising_edge(clk);
   
-  assert always {unsigned(sel) = 0} |-> {o_arr = i1_arr};
-  --assert always {unsigned(sel) = 1} |-> {o_arr = i2_arr};
-  --assert always {unsigned(sel) = 2} |-> {o_arr = i3_arr};
-  --assert always {unsigned(sel) = 3} |-> {o_arr = i4_arr};
+  assert always {unsigned(sel) = 0} |-> {o_arr = i0_arr};
+  assert always {unsigned(sel) = 1} |-> {o_arr = i1_arr};
+  assert always {unsigned(sel) = 2} |-> {o_arr = i2_arr};
+  assert always {unsigned(sel) = 3} |-> {o_arr = i3_arr};
+  assert always {unsigned(sel) = 4} |-> {o_arr = i4_arr};
+  assert always {unsigned(sel) = 5} |-> {o_arr = i5_arr};
+  assert always {unsigned(sel) = 6} |-> {o_arr = i6_arr};
+  assert always {unsigned(sel) = 7} |-> {o_arr = i7_arr};
 }
