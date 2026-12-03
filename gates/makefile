@@ -14,7 +14,10 @@ main:
 	ghdl -a mux_2_way.vhdl
 	ghdl -a mux_4_way.vhdl
 	ghdl -a mux_8_way.vhdl
-
+	ghdl -a half_adder.vhdl
+	ghdl -a full_adder.vhdl
+	ghdl -a adder.vhdl
+	ghdl -a incrementer.vhdl
 
 clean:
 	rm *.o

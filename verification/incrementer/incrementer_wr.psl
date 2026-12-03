@@ -1,0 +1,5 @@
+vunit incrementer_wr_vu(incrementer_wr(rtl)) {
+  default clock is rising_edge(clk);
+  assert always unsigned(o_arr) = unsigned(u_arr) + 1;
+}
+

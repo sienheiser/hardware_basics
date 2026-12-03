@@ -1,0 +1,26 @@
+[tasks]
+full_adder_prove
+
+[options]
+mode prove
+depth 20
+
+[engines]
+smtbmc
+
+[script]
+plugin -i ghdl
+ghdl --std=08 -fpsl nand_gate.vhdl not_gate.vhdl or_gate.vhdl and_gate.vhdl xor_gate.vhdl half_adder.vhdl full_adder.vhdl full_adder_wr.vhdl full_adder_wr.psl -e full_adder_wr
+prep -top full_adder_wr
+
+[files]
+../../gates/nand_gate.vhdl
+../../gates/not_gate.vhdl
+../../gates/or_gate.vhdl
+../../gates/and_gate.vhdl
+../../gates/xor_gate.vhdl
+../../gates/half_adder.vhdl
+../../gates/full_adder.vhdl
+full_adder_wr.vhdl
+full_adder_wr.psl
+
