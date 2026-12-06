@@ -2,9 +2,6 @@ library IEEE;
 use IEEE.std_logic_1164.all;
 use IEEE.numeric_std.all;
 
-
-
-
 entity hack_alu is
   generic (
     NUM_BITS: natural := 8
@@ -27,15 +24,23 @@ end entity hack_alu;
 
 
 architecture structure of hack_alu is
+  signal zero_arr: std_logic_vector(NUM_BITS-1 downto 0) := (others => '0');
+
   signal u_selector: std_logic_vector (1 downto 0); 
   signal not_u_arr: std_logic_vector (NUM_BITS-1 downto 0);
   signal u_arr_selected: std_logic_vector(NUM_BITS-1 downto 0);
-  signal zero_arr: std_logic_vector(NUM_BITS-1 downto 0) := (others => '0');
+
+  signal v_selector: std_logic_vector (1 downto 0); 
+  signal not_v_arr: std_logic_vector (NUM_BITS-1 downto 0);
+  signal v_arr_selected: std_logic_vector(NUM_BITS-1 downto 0);
+
+  signal o_adder_arr: std_logic_vector (NUM_BITS-1 downto 0);
+  signal o_and_arr  : std_logic_vector (NUM_BITS-1 downto 0);
 begin
   u_selector(0) <= nu; 
   u_selector(1) <= zu; 
   
-  i_not: entity work.multibit_not_gate
+  i_not_u: entity work.multibit_not_gate
     generic map (
       NUM_BITS => NUM_BITS
     )
@@ -53,11 +58,67 @@ begin
       x_arr => not_u_arr,
       y_arr => zero_arr,
       z_arr => zero_arr,
-      sel => u_selector,
+      sel   => u_selector,
       o_arr => u_arr_selected
     );
 
+
+  v_selector(0) <= nv; 
+  v_selector(1) <= zv; 
   
-  
-  
+  i_not_v: entity work.multibit_not_gate
+    generic map (
+      NUM_BITS => NUM_BITS
+    )
+    port map (
+      u_arr => v_arr,
+      o_arr => not_v_arr
+    );
+
+  v_arr_or_not_v_arr: entity work.mux_4_way
+    generic map (
+      NUM_BITS => NUM_BITS
+    )
+    port map (
+      w_arr => v_arr,
+      x_arr => not_v_arr,
+      y_arr => zero_arr,
+      z_arr => zero_arr,
+      sel   => v_selector,
+      o_arr => v_arr_selected
+    );
+
+
+    i_adder: entity work.adder
+      generic map (
+        NUM_BITS => NUM_BITS
+      )
+      port map (
+        u_arr => u_arr_selected,
+        v_arr => v_arr_selected,
+        o_arr => o_adder_arr
+      );
+
+
+      i_and: entity work.multibit_and_gate
+      generic map (
+        NUM_BITS => NUM_BITS
+      )
+      port map (
+        u_arr => u_arr_selected,
+        v_arr => v_arr_selected,
+        o_arr => o_and_arr
+      );
+
+
+      o_and_arr_or_o_adder_arr: entity work.mux_2_way
+        generic map (
+          NUM_BITS => NUM_BITS  
+        )
+        port map (
+          u_arr => o_and_arr,
+          v_arr => o_adder_arr,
+          sel => f,
+          o_arr => o_arr
+        );
 end architecture structure;

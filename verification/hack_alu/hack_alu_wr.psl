@@ -1,5 +1,10 @@
-vunit hack_alu_wr_vu(hack_alu_wr(structure)) {
-
-  
-
+vunit hack_alu_wr_vu(hack_alu_wr(rtl)) {
+  default clock is rising_edge(clk);
+  constant ZERO_ARR: std_logic_vector(NUM_BITS-1 downto 0) := (others => '0');
+  assert always {nu = '0' and zu = '0' and nv = '0' and zv = '0' and f = '0'} |-> {o_arr = (u_arr and v_arr)};
+  assert always {nu = '0' and zu = '0' and nv = '0' and zv = '0' and f = '1'} |-> {unsigned(o_arr) = (unsigned(u_arr) + unsigned(v_arr))};
+  assert always {(zu = '1' or zv = '1') and f = '0'} |-> {o_arr = ZERO_ARR};
+  --assert always {nu = '1' and zu = '0'} |-> {o_arr = (not u_arr)};
+  --assert always {nu = '0' and zu = '1'} |-> {o_arr = ZERO_ARR};
 }
+
