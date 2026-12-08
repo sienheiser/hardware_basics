@@ -36,9 +36,13 @@ architecture structure of hack_alu is
 
   signal o_adder_arr: std_logic_vector (NUM_BITS-1 downto 0);
   signal o_and_arr  : std_logic_vector (NUM_BITS-1 downto 0);
+
+  signal o_or_reduction: std_logic;
 begin
   u_selector(0) <= nu; 
   u_selector(1) <= zu; 
+
+  ng <= o_arr(NUM_BITS-1);
   
   i_not_u: entity work.multibit_not_gate
     generic map (
@@ -88,7 +92,6 @@ begin
       o_arr => v_arr_selected
     );
 
-
     i_adder: entity work.adder
       generic map (
         NUM_BITS => NUM_BITS
@@ -99,26 +102,39 @@ begin
         o_arr => o_adder_arr
       );
 
+    i_and: entity work.multibit_and_gate
+    generic map (
+      NUM_BITS => NUM_BITS
+    )
+    port map (
+      u_arr => u_arr_selected,
+      v_arr => v_arr_selected,
+      o_arr => o_and_arr
+    );
 
-      i_and: entity work.multibit_and_gate
+    o_and_arr_or_o_adder_arr: entity work.mux_2_way
       generic map (
-        NUM_BITS => NUM_BITS
+        NUM_BITS => NUM_BITS  
       )
       port map (
-        u_arr => u_arr_selected,
-        v_arr => v_arr_selected,
-        o_arr => o_and_arr
+        u_arr => o_and_arr,
+        v_arr => o_adder_arr,
+        sel => f,
+        o_arr => o_arr
       );
-
-
-      o_and_arr_or_o_adder_arr: entity work.mux_2_way
-        generic map (
-          NUM_BITS => NUM_BITS  
-        )
+    
+    gen_one_or_8_way : if (NUM_BITS = 8) generate
+      i_or_8_way : entity work.or_8_way
         port map (
-          u_arr => o_and_arr,
-          v_arr => o_adder_arr,
-          sel => f,
-          o_arr => o_arr
+          i => o_arr,
+          o => o_or_reduction
         );
+      
+      or_not : entity work.not_gate
+      port map (
+        x => o_or_reduction,
+        o => zr
+      );
+    end generate;
+
 end architecture structure;

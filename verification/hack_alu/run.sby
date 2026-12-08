@@ -10,7 +10,7 @@ smtbmc
 
 [script]
 plugin -i ghdl
-ghdl --std=08 -fpsl nand_gate.vhdl not_gate.vhdl or_gate.vhdl and_gate.vhdl xor_gate.vhdl multiplexer_gate.vhdl multibit_not_gate.vhdl multibit_and_gate.vhdl multibit_multiplexer_gate.vhdl mux_2_way.vhdl mux_4_way.vhdl half_adder.vhdl full_adder.vhdl adder.vhdl hack_alu.vhdl hack_alu_wr.vhdl hack_alu_wr.psl -e hack_alu_wr
+ghdl --std=08 -fpsl nand_gate.vhdl not_gate.vhdl or_gate.vhdl and_gate.vhdl xor_gate.vhdl multiplexer_gate.vhdl multibit_not_gate.vhdl multibit_and_gate.vhdl multibit_multiplexer_gate.vhdl or_8_way.vhdl mux_2_way.vhdl mux_4_way.vhdl half_adder.vhdl full_adder.vhdl adder.vhdl hack_alu.vhdl hack_alu_wr.vhdl hack_alu_wr.psl -e hack_alu_wr
 prep -top hack_alu_wr
 
 [files]
@@ -23,6 +23,7 @@ prep -top hack_alu_wr
 ../../gates/multibit_and_gate.vhdl
 ../../gates/multiplexer_gate.vhdl
 ../../gates/multibit_multiplexer_gate.vhdl
+../../gates/or_8_way.vhdl
 ../../gates/mux_2_way.vhdl
 ../../gates/mux_4_way.vhdl
 ../../gates/half_adder.vhdl

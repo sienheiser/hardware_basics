@@ -1,10 +1,17 @@
 vunit hack_alu_wr_vu(hack_alu_wr(rtl)) {
   default clock is rising_edge(clk);
   constant ZERO_ARR: std_logic_vector(NUM_BITS-1 downto 0) := (others => '0');
-  assert always {nu = '0' and zu = '0' and nv = '0' and zv = '0' and f = '0'} |-> {o_arr = (u_arr and v_arr)};
-  assert always {nu = '0' and zu = '0' and nv = '0' and zv = '0' and f = '1'} |-> {unsigned(o_arr) = (unsigned(u_arr) + unsigned(v_arr))};
-  assert always {(zu = '1' or zv = '1') and f = '0'} |-> {o_arr = ZERO_ARR};
-  --assert always {nu = '1' and zu = '0'} |-> {o_arr = (not u_arr)};
-  --assert always {nu = '0' and zu = '1'} |-> {o_arr = ZERO_ARR};
+  constant ONE_ARR: std_logic_vector(NUM_BITS-1 downto 0) := (others => '1');
+  and_cond : assert always {nu = '0' and zu = '0' and nv = '0' and zv = '0' and f = '0'} |-> {o_arr = (u_arr and v_arr)};
+  adder_cond : assert always {nu = '0' and zu = '0' and nv = '0' and zv = '0' and f = '1'} |-> {unsigned(o_arr) = (unsigned(u_arr) + unsigned(v_arr))};
+  zero_arr_and_And : assert always {(zu = '1' or zv = '1') and f = '0'} |-> {o_arr = ZERO_ARR};
+  zero_arr_and_Add_1 : assert always {zu = '1' and zv = '0' and nv = '0' and f = '1'} |-> {o_arr = v_arr};
+  zero_arr_and_Add_2 : assert always {zu = '0' and nu = '0' and zv = '1' and f = '1'} |-> {o_arr = u_arr};
+  not_u_arr_with_and : assert always {nu = '1' and zu = '0' and nv = '0' and zv = '0' and f = '0' and v_arr = ONE_ARR} |-> {o_arr = (not u_arr)};
+  not_v_arr_with_and : assert always {nu = '0' and zu = '0' and nv = '1' and zv = '0' and f = '0' and u_arr = ONE_ARR} |-> {o_arr = (not v_arr)};
+  not_u_arr_with_add : assert always {nu = '1' and zu = '0' and nv = '0' and zv = '1' and f = '1'} |-> {o_arr = (not u_arr)};
+  not_v_arr_with_add : assert always {nu = '0' and zu = '1' and nv = '1' and zv = '0' and f = '1'} |-> {o_arr = (not v_arr)};
+  less_than_zero_flag: assert always o_arr(NUM_BITS-1) = ng;
+  zero_flag: assert always (unsigned(o_arr) = 0 -> zr = '1') and (zr = '1' -> unsigned(o_arr) = 0);
 }
 
