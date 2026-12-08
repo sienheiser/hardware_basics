@@ -37,12 +37,14 @@ architecture structure of hack_alu is
   signal o_adder_arr: std_logic_vector (NUM_BITS-1 downto 0);
   signal o_and_arr  : std_logic_vector (NUM_BITS-1 downto 0);
 
+  signal o_final: std_logic_vector(NUM_BITS-1 downto 0);
   signal o_or_reduction: std_logic;
 begin
   u_selector(0) <= nu; 
   u_selector(1) <= zu; 
 
-  ng <= o_arr(NUM_BITS-1);
+  o_arr <= o_final;
+  ng <= o_final(NUM_BITS-1);
   
   i_not_u: entity work.multibit_not_gate
     generic map (
@@ -120,13 +122,13 @@ begin
         u_arr => o_and_arr,
         v_arr => o_adder_arr,
         sel => f,
-        o_arr => o_arr
+        o_arr => o_final
       );
     
     gen_one_or_8_way : if (NUM_BITS = 8) generate
       i_or_8_way : entity work.or_8_way
         port map (
-          i => o_arr,
+          i => o_final,
           o => o_or_reduction
         );
       
@@ -136,5 +138,21 @@ begin
         o => zr
       );
     end generate;
+
+    gen_one_or_16_way : if (NUM_BITS = 16) generate
+      i_or_16_way : entity work.or_16_way
+        port map (
+          i => o_final,
+          o => o_or_reduction
+        );
+      
+      or_not : entity work.not_gate
+      port map (
+        x => o_or_reduction,
+        o => zr
+      );
+    end generate;
+
+
 
 end architecture structure;

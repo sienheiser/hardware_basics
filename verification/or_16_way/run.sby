@@ -1,0 +1,24 @@
+[tasks]
+16_bit_or_way_prove: prove
+
+[options]
+prove: mode prove
+depth 20
+
+[engines]
+smtbmc
+
+[script]
+plugin -i ghdl
+16_bit_or_way_prove: ghdl --std=08 -fpsl nand_gate.vhdl not_gate.vhdl or_gate.vhdl or_8_way.vhdl or_16_way.vhdl or_16_way_wr.vhdl or_16_way_wr.psl -e or_16_way
+16_bit_or_way_prove: prep -top or_16_way
+
+[files]
+../../gates/nand_gate.vhdl
+../../gates/not_gate.vhdl
+../../gates/or_gate.vhdl
+../../gates/or_8_way.vhdl
+../../gates/or_16_way.vhdl
+or_16_way_wr.vhdl
+or_16_way_wr.psl
+

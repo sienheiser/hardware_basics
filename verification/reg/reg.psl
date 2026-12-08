@@ -1,0 +1,6 @@
+vunit reg_vu(reg(structure)) {
+  default clock is rising_edge(clk);
+  assert always {load = '0'} |=> {stable(output)};
+  assert always {load = '1'} |=> {output = prev(input)};
+}
+

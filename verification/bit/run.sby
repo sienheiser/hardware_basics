@@ -1,0 +1,20 @@
+[tasks]
+bit_prove: prove
+
+[options]
+prove: mode prove
+depth 20
+
+[engines]
+smtbmc
+
+[script]
+plugin -i ghdl
+bit_prove: ghdl --std=08 -fpsl dff.vhdl bit.vhdl bit.psl -e bit
+bit_prove: prep -top bit
+
+[files]
+../../chips/dff.vhdl
+../../chips/bit.vhdl
+bit.psl
+

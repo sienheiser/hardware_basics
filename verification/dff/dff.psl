@@ -1,0 +1,6 @@
+vunit dff_vu(dff(rtl)) {
+  default clock is rising_edge(clk);
+  assert always {input = '0'} |=> {output = '0'};
+  assert always {input = '1'} |=> {output = '1'};
+}
+

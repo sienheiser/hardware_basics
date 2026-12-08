@@ -1,0 +1,64 @@
+v 4
+file . "hack_alu.vhdl" "02b15af13012a6cd92b463aa1a2f0316cf12461c" "20261208182303.218":
+  entity hack_alu at 1( 0) + 0 on 91;
+  architecture structure of hack_alu at 26( 704) + 0 on 92;
+file . "adder.vhdl" "02e15293c1a272bb61992a7331da079e160efa49" "20261208182303.206":
+  entity adder at 1( 0) + 0 on 87;
+  architecture structure of adder at 20( 361) + 0 on 88;
+file . "half_adder.vhdl" "c2501e3982d3e01a0cd1a23ab34af28a67a35a30" "20261208182303.193":
+  entity half_adder at 1( 0) + 0 on 83;
+  architecture structure of half_adder at 19( 284) + 0 on 84;
+file . "mux_4_way.vhdl" "7cf85a1164f02af40efd90a3725ae476789cb075" "20261208182303.181":
+  entity mux_4_way at 1( 0) + 0 on 79;
+  architecture behaviour of mux_4_way at 23( 519) + 0 on 80;
+file . "or_16_way.vhdl" "133d4cc038c4a4b261e609490953b14b4c7b962d" "20261208182303.170":
+  entity or_16_way at 1( 0) + 0 on 75;
+  architecture rtl of or_16_way at 17( 245) + 0 on 76;
+file . "multibit_multiplexer_gate.vhdl" "da66ed8c7529c019193e43bf1f517944f86bd402" "20261208182303.159":
+  entity multibit_multiplexer_gate at 1( 0) + 0 on 71;
+  architecture behaviour of multibit_multiplexer_gate at 20( 437) + 0 on 72;
+file . "multibit_or_gate.vhdl" "2ba7405d279a7e46715046e304ba079947437b01" "20261208182303.148":
+  entity multibit_or_gate at 1( 0) + 0 on 67;
+  architecture behaviour of multibit_or_gate at 21( 389) + 0 on 68;
+file . "demultiplexer_gate.vhdl" "f8fc02e3d5e67dc677ead758bdc25e67eac6836d" "20261208182303.137":
+  entity demultiplexer_gate at 1( 0) + 0 on 63;
+  architecture behviour of demultiplexer_gate at 19( 296) + 0 on 64;
+file . "xor_gate.vhdl" "63d392234a5d0490a2962a0ab6de018d6812e2d4" "20261208182303.127":
+  entity xor_gate at 1( 0) + 0 on 59;
+  architecture behaviour of xor_gate at 20( 261) + 0 on 60;
+file . "or_gate.vhdl" "55cdd042df1d0f6e3c857cc0b244fd1ef6c09122" "20261208182303.116":
+  entity or_gate at 1( 0) + 0 on 55;
+  architecture behaviour of or_gate at 17( 240) + 0 on 56;
+file . "nand_gate.vhdl" "95967179d6b9fd75e351a5d14058dd618119303a" "20261208182303.105":
+  entity nand_gate at 1( 0) + 0 on 51;
+  architecture behaviour of nand_gate at 15( 192) + 0 on 52;
+file . "not_gate.vhdl" "57fc088aef7b28b0c76d00a42cb3888f5d4213c3" "20261208182303.110":
+  entity not_gate at 1( 0) + 0 on 53;
+  architecture behaviour of not_gate at 18( 205) + 0 on 54;
+file . "and_gate.vhdl" "aaae52e48432dd13a921e795e3c135a650e8f143" "20261208182303.121":
+  entity and_gate at 1( 0) + 0 on 57;
+  architecture behaviour of and_gate at 19( 244) + 0 on 58;
+file . "multiplexer_gate.vhdl" "d203b9e2ca44773747197b7eb6c7dfe38f3b74f0" "20261208182303.132":
+  entity multiplexer_gate at 1( 0) + 0 on 61;
+  architecture behviour of multiplexer_gate at 20( 308) + 0 on 62;
+file . "multibit_not_gate.vhdl" "80f3d3cc3f579790a5ec9c1f1510c04ea577f3d6" "20261208182303.143":
+  entity multibit_not_gate at 1( 0) + 0 on 65;
+  architecture behaviour of multibit_not_gate at 19( 328) + 0 on 66;
+file . "multibit_and_gate.vhdl" "c4fa3ce46dab215712c8bb3c3aebb0dac108ece0" "20261208182303.154":
+  entity multibit_and_gate at 1( 0) + 0 on 69;
+  architecture behaviour of multibit_and_gate at 21( 392) + 0 on 70;
+file . "or_8_way.vhdl" "f49b0a45dd1f855ca5883df6efe6cd2806e5acb8" "20261208182303.164":
+  entity or_8_way at 1( 0) + 0 on 73;
+  architecture rtl of or_8_way at 16( 223) + 0 on 74;
+file . "mux_2_way.vhdl" "024fa69db8262017975eb331b256a1abe93ec585" "20261208182303.176":
+  entity mux_2_way at 1( 0) + 0 on 77;
+  architecture behaviour of mux_2_way at 22( 408) + 0 on 78;
+file . "mux_8_way.vhdl" "fcf69be8d7b6443b1254806cf7fbe9216a08326d" "20261208182303.187":
+  entity mux_8_way at 1( 0) + 0 on 81;
+  architecture behaviour of mux_8_way at 27( 739) + 0 on 82;
+file . "full_adder.vhdl" "6f03a29917f933c537d8aa5edfaa83e1a6db16a6" "20261208182303.198":
+  entity full_adder at 1( 0) + 0 on 85;
+  architecture structure of full_adder at 21( 298) + 0 on 86;
+file . "incrementer.vhdl" "4f6d6a0acab68d9902aed65231e251acd6e143b0" "20261208182303.212":
+  entity incrementer at 1( 0) + 0 on 89;
+  architecture structure of incrementer at 19( 313) + 0 on 90;

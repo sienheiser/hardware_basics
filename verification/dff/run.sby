@@ -1,0 +1,19 @@
+[tasks]
+dff_prove: prove
+
+[options]
+prove: mode prove
+depth 20
+
+[engines]
+smtbmc
+
+[script]
+plugin -i ghdl
+dff_prove: ghdl --std=08 -fpsl dff.vhdl dff.psl -e dff
+dff_prove: prep -top dff
+
+[files]
+../../chips/dff.vhdl
+dff.psl
+

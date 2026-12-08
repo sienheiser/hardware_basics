@@ -1,0 +1,21 @@
+[tasks]
+reg_prove: prove
+
+[options]
+prove: mode prove
+depth 20
+
+[engines]
+smtbmc
+
+[script]
+plugin -i ghdl
+reg_prove: ghdl --std=08 -fpsl dff.vhdl bit.vhdl reg.vhdl reg.psl -e reg
+reg_prove: prep -top reg
+
+[files]
+../../chips/dff.vhdl
+../../chips/bit.vhdl
+../../chips/reg.vhdl
+reg.psl
+
