@@ -1,0 +1,4 @@
+vunit reg_vu(reg(structure)) {
+  default clock is rising_edge(clk);
+}
+
