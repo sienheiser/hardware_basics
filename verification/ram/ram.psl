@@ -1,0 +1,12 @@
+vunit ram_vu(ram(rtl)) {
+  default clock is rising_edge(clk);
+  signal address_int: natural;
+  address_int <= to_integer(unsigned(address));
+
+  assert always out_data = outputs(address_int);
+  assert always {load = '1'} |-> {loads(address_int) = '1'};
+  assert always {load = '1'} |=> {outputs(prev(address_int)) = prev(in_data)};
+
+
+}
+

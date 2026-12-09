@@ -28,13 +28,13 @@ architecture rtl of ram is
 
     type std_arr is array(natural range <>) of std_logic_vector(RAM_WIDTH-1 downto 0);
 
-    signal loads: std_logic_vector(ADDRESS_WIDTH-1 downto 0) := (others => '0');
+    signal loads: std_logic_vector(RAM_SIZE-1 downto 0) := (others => '0');
     signal outputs: std_arr(RAM_SIZE-1 downto 0) := (others => (others => '0'));
 begin
     out_data <= outputs(to_integer(unsigned(address)));
     write_load: process(load,address)
     begin
-        for i in 0 to ADDRESS_WIDTH-1 loop
+        for i in 0 to RAM_SIZE-1 loop
             if i = (to_integer(unsigned(address))) then
                 loads(i) <= load;
             else

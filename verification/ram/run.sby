@@ -1,5 +1,7 @@
 [tasks]
-reg_prove: prove
+ram_prove: prove
+08_reg_ram_prove: prove
+64_reg_ram_prove: prove
 
 [options]
 prove: mode prove
@@ -10,12 +12,19 @@ smtbmc
 
 [script]
 plugin -i ghdl
-reg_prove: ghdl --std=08 -fpsl dff.vhdl bit.vhdl reg.vhdl reg.psl -e reg
-reg_prove: prep -top reg
+ram_prove: ghdl --std=08 -fpsl dff.vhdl bit.vhdl reg.vhdl ram.vhdl ram.psl -e ram
+ram_prove: prep -top ram
+
+08_reg_ram_prove: ghdl --std=08 -fpsl -gRAM_SIZE=8 -gRAM_WIDTH=16 -gADDRESS_WIDTH=3 dff.vhdl bit.vhdl reg.vhdl ram.vhdl ram.psl -e ram
+08_reg_ram_prove: prep -top ram
+
+64_reg_ram_prove: ghdl --std=08 -fpsl -gRAM_SIZE=64 -gRAM_WIDTH=16 -gADDRESS_WIDTH=6 dff.vhdl bit.vhdl reg.vhdl ram.vhdl ram.psl -e ram
+64_reg_ram_prove: prep -top ram
 
 [files]
 ../../chips/dff.vhdl
 ../../chips/bit.vhdl
 ../../chips/reg.vhdl
-reg.psl
+../../chips/ram.vhdl
+ram.psl
 
